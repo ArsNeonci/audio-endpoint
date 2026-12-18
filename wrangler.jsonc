@@ -1,6 +1,10 @@
-// Cloudflare Worker that only serves the static files of this repository (the signed address file).
+// Cloudflare Worker serving static files (endpoint.json, manage/) and issuing leases from GitHub status.json.
 {
   "name": "audio-endpoint",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "." }
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  }
 }
