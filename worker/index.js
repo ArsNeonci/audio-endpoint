@@ -54,7 +54,11 @@ async function fetchLiveStatusRaw(env, request) {
 function loadLeaseConfig(env) {
   if (!env || !env.LEASE_CONFIG) return null;
   if (typeof env.LEASE_CONFIG === "object") return env.LEASE_CONFIG;
-  return JSON.parse(env.LEASE_CONFIG);
+  try {
+    return JSON.parse(String(env.LEASE_CONFIG).replace(/^\uFEFF/, "").trim());
+  } catch {
+    return null;
+  }
 }
 
 async function handleLease(request, env) {
